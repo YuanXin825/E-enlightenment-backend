@@ -1,0 +1,12 @@
+ALTER TABLE parent_accounts ADD COLUMN enabled BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE parent_accounts ADD COLUMN role VARCHAR(24) NOT NULL DEFAULT 'PARENT'
+    CHECK (role IN ('PARENT'));
+
+CREATE TABLE IF NOT EXISTS content_versions (
+    id SMALLINT PRIMARY KEY CHECK (id = 1),
+    version BIGINT NOT NULL DEFAULT 1 CHECK (version > 0),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO content_versions (id, version) VALUES (1, 1)
+    ON CONFLICT (id) DO NOTHING;

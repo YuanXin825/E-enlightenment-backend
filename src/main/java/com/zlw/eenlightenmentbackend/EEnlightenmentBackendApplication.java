@@ -9,5 +9,4 @@ public class EEnlightenmentBackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(EEnlightenmentBackendApplication.class, args);
     }
-
 }
